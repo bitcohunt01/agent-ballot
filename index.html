@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Ballot — Community Choice Vote for Agent ID Holders</title>
+<!--
+  Agent Ballot frontend — SKELETON (Day 1, 29 Nov 2026).
+  Not finished: the contract is not deployed yet, so CONTRACT_ADDRESS below is
+  a placeholder and all vote buttons stay disabled. Day 2 finishes this page:
+  live vote counts, connect + vote flow, and the deployed address.
+  Design (plan §8): dark background, amber/gold ballot accent, system-ui,
+  English, single file, no backend, no QR login, no stored sessions.
+-->
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 24px; line-height: 1.5; background: #0d1117; color: #e6edf3; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h1 .ballot { color: #d29922; }
+  h2 { font-size: 1.1rem; margin-top: 0; }
+  .sub { opacity: 0.8; margin-top: 0; }
+  .card { border: 1px solid rgba(210,153,34,0.35); border-radius: 12px; padding: 16px; margin-top: 16px; background: #161b22; }
+  .notice { border: 1px solid #d29922; color: #e3b341; border-radius: 12px; padding: 12px 16px; margin-top: 16px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+  .project-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(127,127,127,0.25); }
+  .project-row:first-of-type { border-top: none; }
+  .project-name { font-weight: 600; }
+  .project-meta { font-size: 0.85rem; opacity: 0.75; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #d29922; cursor: pointer; background: transparent; color: #e6edf3; }
+  button.primary { font-weight: 600; background: #d29922; color: #0d1117; }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .small { font-size: 0.85rem; opacity: 0.75; }
+  .status { font-weight: 600; }
+  footer { margin-top: 2.5rem; }
+  a { color: #e3b341; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="ballot">🗳️ Agent Ballot</span></h1>
+  <p class="sub">Community Choice vote for the Binance Agent ID Hackathon. One Agent ID, one vote — counted on-chain, in public.</p>
+
+  <div id="deployNotice" class="notice">
+    This page is not connected to a deployed contract yet. The Agent Ballot
+    contract is written and tested locally; once it is deployed on BNB Chain,
+    its address goes into the <code>CONTRACT_ADDRESS</code> constant at the top
+    of this page's script.
+  </div>
+
+  <div class="card">
+    <div class="row"><span>Wallet</span><span class="status" id="walletStatus">Not connected</span></div>
+    <div class="row"><span>Network</span><span id="networkStatus">—</span></div>
+    <div class="row"><span>Agent ID</span><span id="agentIdStatus">—</span></div>
+    <div class="row"><span>Your vote</span><span id="myVote">—</span></div>
+    <p><button id="connectBtn" class="primary">Connect Wallet</button></p>
+    <p class="small">Connection uses your browser wallet's standard connect prompt. There is no QR-code or pairing-code sign-in here.</p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">The ballot so far</h2>
+    <div class="row"><span>Total voters</span><span id="globalVoters">—</span></div>
+    <div class="row"><span>Projects on the ballot</span><span id="globalProjects">—</span></div>
+    <div class="row"><span>Voting closes</span><span>9 Dec 2026, 15:00 WIB</span></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">Candidates</h2>
+    <p class="small">Vote once for your favourite hackathon project. Votes are final — one per Agent ID, no changing. Projects are listed by the ballot owner; the list cannot be rewritten after voting starts.</p>
+    <div id="projectList"><p class="small">Loading candidates…</p></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">How it works</h2>
+    <p>1. Hold a Binance Agent ID (the .ai identity in the Binance Agentic Wallet).<br>
+    2. Connect the wallet that holds your Agent ID, on BNB Chain.<br>
+    3. Press Vote on one project and confirm in your wallet — gas only, about 0.000005 BNB. One vote per Agent ID, final.</p>
+    <p class="small">The contract never takes custody of funds and never asks for approvals. It only reads your Agent ID balance to check you can vote. Self-voting is allowed — one identity, one vote, visible on-chain.</p>
+  </div>
+
+  <footer>
+    <p class="small">Contract: <span id="contractAddr">not deployed yet</span> · Source: GitHub repo (to be created) · Agent Ballot is a community vote, not a Binance product.</p>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+<script>
+"use strict";
+/* =====================================================================
+   CONFIG — fill in after deployment (Day 4)
+   ===================================================================== */
+// >>> Agent Ballot contract address on BNB Chain (chainId 56).
+// >>> Replace this placeholder with the deployed address, then reload.
+const CONTRACT_ADDRESS = "0x0000000000000000000000000000000000000000"; // NOT DEPLOYED YET
+
+// Binance Agent ID contract (SPACE ID Agent ID, ERC-721) on BNB Chain.
+const AGENT_ID_ADDRESS = "0x60b9262456de011f7d15a54cdd8c48baaa8b022f";
+const BSC_CHAIN_ID = 56n;
+
+// Provisional candidate list lives in ballot.json next to this file.
+// (Final list confirmed by the ballot owner before mainnet deploy.)
+const BALLOT_JSON = "ballot.json";
+
+const BALLOT_ABI = [
+  "function vote(uint256 projectId)",
+  "function project(uint256 projectId) view returns (string name, string url, address contractAddress, uint256 votes)",
+  "function projectCount() view returns (uint256)",
+  "function votesOf(uint256 projectId) view returns (uint256)",
+  "function totalVoters() view returns (uint256)",
+  "function hasVoted(address user) view returns (bool)",
+  "function voteOf(address user) view returns (uint256)",
+  "function hasAgentId(address user) view returns (bool)",
+];
+const AGENT_ID_ABI = ["function balanceOf(address owner) view returns (uint256)"];
+
+const $ = (id) => document.getElementById(id);
+const deployed = !/^0x0+$/.test(CONTRACT_ADDRESS);
+let provider, signer, account, ballot, agentId;
+
+if (deployed) $("deployNotice").hidden = true;
+
+async function loadCandidates() {
+  try {
+    const res = await fetch(BALLOT_JSON);
+    const data = await res.json();
+    return data.candidates || [];
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
+}
+
+async function renderProjects() {
+  const list = $("projectList");
+  const candidates = await loadCandidates();
+  $("globalProjects").textContent = candidates.length;
+  list.innerHTML = "";
+  for (const c of candidates) {
+    const row = document.createElement("div");
+    row.className = "project-row";
+    const info = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "project-name";
+    name.textContent = c.name + (c.contractAddress ? "" : " (address TBD)");
+    const meta = document.createElement("div");
+    meta.className = "project-meta";
+    meta.textContent = c.type + " · " + (deployed ? "votes loading…" : "votes: —");
+    info.appendChild(name);
+    info.appendChild(meta);
+    const btn = document.createElement("button");
+    btn.textContent = "Vote";
+    btn.disabled = true; // enabled in refresh() once deployed + eligible
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      btn.textContent = "Voting…";
+      try {
+        const tx = await ballot.vote(c.id);
+        await tx.wait();
+      } catch (e) {
+        console.error(e);
+      }
+      btn.textContent = "Vote";
+      await refresh();
+    });
+    row.appendChild(info);
+    row.appendChild(btn);
+    list.appendChild(row);
+  }
+}
+
+async function connect() {
+  if (!window.ethereum) {
+    $("walletStatus").textContent = "No browser wallet found — please install or open one to continue.";
+    return;
+  }
+  provider = new ethers.BrowserProvider(window.ethereum);
+  await provider.send("eth_requestAccounts", []);
+  signer = await provider.getSigner();
+  account = await signer.getAddress();
+  $("walletStatus").textContent = account.slice(0, 6) + "…" + account.slice(-4);
+  agentId = new ethers.Contract(AGENT_ID_ADDRESS, AGENT_ID_ABI, provider);
+  if (deployed) ballot = new ethers.Contract(CONTRACT_ADDRESS, BALLOT_ABI, signer);
+  await refresh();
+}
+
+async function refresh() {
+  if (!provider || !account) return;
+  const network = await provider.getNetwork();
+  const onBsc = network.chainId === BSC_CHAIN_ID;
+  $("networkStatus").textContent = onBsc ? "BNB Chain (56)" : "Wrong network — please switch to BNB Chain";
+  const holds = (await agentId.balanceOf(account)) > 0n;
+  $("agentIdStatus").textContent = holds ? "Held ✓" : "Not held — an Agent ID is required to vote";
+  if (!deployed) return;
+  $("globalVoters").textContent = (await ballot.totalVoters()).toString();
+  const voted = await ballot.hasVoted(account);
+  $("myVote").textContent = voted
+    ? "Voted for project #" + (await ballot.voteOf(account)).toString()
+    : "Not voted yet";
+  // TODO (Day 2): enable each Vote button when onBsc && holds && !voted,
+  // and fill in live vote counts per project.
+}
+
+$("connectBtn").addEventListener("click", connect);
+renderProjects();
+if (window.ethereum) {
+  window.ethereum.on("accountsChanged", () => location.reload());
+  window.ethereum.on("chainChanged", () => location.reload());
+}
+</script>
+</body>
+</html>
