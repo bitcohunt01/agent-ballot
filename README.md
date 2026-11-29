@@ -7,8 +7,12 @@ promised returns — a community vote, not a Binance product.
 - Hackathon deadline: **9 Dec 2026 15:00 WIB** (submission period 18 Nov – 9 Dec 2026).
 - Target: Innovation Award (needs a live product + 30+ distinct Agent ID addresses interacting).
 - Status: **NOT DEPLOYED.** Contract written + tested locally only (Days 1–2).
-  Frontend complete (Day 2, 29 Nov 2026) — see "Frontend" below. No mainnet
-  transaction has been made. Deployment needs Tonifan's confirmation via a baw
+  Frontend complete (Day 2, 29 Nov 2026) — see "Frontend" below. **Day 3
+  (29 Nov 2026): testnet end-to-end is BLOCKED on faucet funding — see
+  "Day 3 — testnet" below.** Deploy + vote scripts are written and proven
+  by a full dry-run on a local chainId-97 chain (11/11 checks pass); the
+  real testnet run is one funded address away. No mainnet transaction has
+  been made. Deployment needs Tonifan's confirmation via a baw
   contract-call preview, like the Agent Roll Call check-in.
 
 ## Hackathon submission (found Day 2, 29 Nov 2026 — form link NOT resolved)
@@ -99,6 +103,93 @@ Sourcify exact-match verified):
 | `hasAgentId(address user)` | view | Holds an Agent ID? |
 | `agentId()` / `owner()` | view | Registry address / deployer |
 
+## Day 3 — testnet end-to-end (29 Nov 2026) — BLOCKED on faucet funding
+
+### Contract: registry is already a constructor parameter — no change needed
+`AgentBallot.sol` (Day 1) already takes the registry address as
+`constructor(address agentIdContract)`; the mainnet registry
+`0x60b9262456de011f7d15a54cdd8c48baaa8b022f` is only mentioned in a code
+comment. Testnet deploy passes the MockAgentID address, mainnet deploy
+passes the real registry — same bytecode, no contract change. Re-verified:
+`npm run compile` clean + `npm run test` **21 passed, 0 failed**.
+
+### Fresh testnet wallets (testnet only, no real value)
+Created 29 Nov 2026, keys in `testnet-keys.json` (**mode 600, gitignored —
+never commit, never reuse on mainnet**):
+- deployer `0x185135f74574F7bd834FAC2cC6F97DF6758332f5`
+- voter1 `0x567D27C3209af94E395cD8b76f9C8853B2503c1d`
+- voter2 `0x0C7C52d98D8e1deD1332F623F6053B658AF31618`
+
+### Faucet: BLOCKED — every programmatic route needs a captcha, an account, or mainnet funds
+Deployer balance on real BSC testnet verified **0 tBNB** (29 Nov 2026,
+`eth_getBalance` via `data-seed-prebsc-1-s1.bnbchain.org:8545`). Attempts:
+1. **Official BNB faucet** (`bnbchain.org/en/testnet-faucet`): uses
+   invisible hCaptcha — proven from its JS bundle (`hcaptcha.execute`,
+   sitekey `d9a9ee67-…`, captcha token sent in the claim payload
+   `{tier:0, url, symbol, captcha}` to `/faucet-smart/api`). Direct API
+   POST without a token → **HTTP 400 "Bad Request"**. Also requires
+   0.002 BNB on BSC mainnet (docs). No captcha-solving automation was used.
+2. **Chainstack faucet API** (`POST api.chainstack.com/v1/faucet/bnb-testnet`):
+   needs a Chainstack API key **and** the requesting address must hold
+   ≥0.08 ETH on Ethereum mainnet. Fresh wallet has neither.
+3. **Crypto Chief faucet**: requires a dashboard account sign-in.
+4. **QuickNode faucet** (`faucet.quicknode.com/.../bnb-testnet`): page
+   loads but sits behind Cloudflare bot protection and a client-side claim
+   flow; also requires a small mainnet balance. No scriptable endpoint.
+5. **Chainlink faucet** (`faucets.chain.link`): client-rendered app,
+   claim needs a browser wallet connection.
+6. **BNB Chain Discord / Telegram bot** (`@bnbchain_official_bot`): human
+   account interaction — not available to this agent.
+**Unblock path (human, ~1 minute):** open
+https://www.bnbchain.org/en/testnet-faucet in a real browser, solve the
+captcha, paste the deployer address above → 0.3 tBNB per 24h. That covers
+the whole test (deploy ≈ 0.0019 tBNB at 1 gwei, votes ≈ 0.0001 tBNB each).
+Alternative: ask for tBNB in the BNB Chain Discord #testnet-faucet
+channel or via the Telegram bot with the same address.
+
+### Scripts (ready) + dry-run proof (local chainId-97 chain, 29 Nov 2026)
+- `scripts/deploy-testnet.js` — deploys MockAgentID + AgentBallot, adds the
+  8 verified projects, writes `testnet-deployment.json`; with
+  `UPDATE_FRONTEND=1` fills the addresses into `index.testnet.html` +
+  `ballot.testnet.json`. Refuses any chainId ≠ 97.
+- `scripts/vote-testnet.js` — funds voters, mints mock Agent IDs, votes
+  (voter1 → project 0 Agent Roll Call, voter2 → project 3 Tri333),
+  verifies on-chain + the frontend read path, checks double-vote and
+  non-holder reverts.
+- `scripts/dryrun-ganache.js` — local chainId-97 chain for dry-runs.
+- **Dry-run result: deploy OK + vote test 11 passed, 0 failed.**
+  MockAgentID gas 118,979; AgentBallot deploy gas 731,167; 8× addProject
+  80,694–168,662 each (total deploy ≈ 1,881,418 gas ≈ 0.0019 tBNB at
+  1 gwei); vote gas 100,744 / 103,556. Verified: votesOf(0)=1,
+  votesOf(3)=1, votesOf(1)=0, totalVoters=2, hasVoted/voteOf correct,
+  double-vote reverts, non-holder reverts, frontend read path OK.
+- **Bug found + fixed in the dry-run:** the ganache HTTP server's
+  `eth_getTransactionCount` lags one behind after each mined tx, so ethers
+  re-used nonce 0 for both deploys and both contracts landed on the same
+  address. Fixed by wrapping signers in `ethers.NonceManager` in both
+  scripts (local nonce tracking; all sends are sequential). Real BSC
+  testnet enforces nonces strictly, but the fix also protects against a
+  lagging public RPC there.
+- **Real testnet run (once the deployer is funded):**
+  ```sh
+  TESTNET_RPC=https://data-seed-prebsc-1-s1.bnbchain.org:8545 UPDATE_FRONTEND=1 node scripts/deploy-testnet.js
+  TESTNET_RPC=https://data-seed-prebsc-1-s1.bnbchain.org:8545 node scripts/vote-testnet.js
+  ```
+
+### Frontend testnet copy (ready, browser vote still pending)
+- `index.testnet.html` — copy of `index.html` with chainId 97, testnet RPC,
+  testnet BscScan links, `ballot.testnet.json`, TESTNET banner, and
+  `CONTRACT_ADDRESS` / `AGENT_ID_ADDRESS` placeholders the deploy script
+  fills in. Inline JS syntax-checked (`node --check` OK); page +
+  `ballot.testnet.json` (8 candidates, ids 0–7) served over local HTTP OK.
+- **Vote via the page could NOT be tested here:** no browser / headless
+  Chromium exists in this VM, and this agent cannot drive a browser. The
+  read path the page uses (projectCount/votesOf/totalVoters over the same
+  RPC + ABI) was verified in the vote script instead. Remaining step: open
+  `index.testnet.html` in a real browser with a BSC-testnet wallet that
+  holds a mock Agent ID (mock `mint` is permissionless) and vote through
+  the page once the real testnet deploy exists.
+
 ## Build & test (local only — no chain, no funds)
 
 ```sh
@@ -118,8 +209,15 @@ contracts/AgentBallot.sol      # the ballot contract
 contracts/test/MockAgentID.sol # mock registry for local tests ONLY (never mainnet)
 scripts/compile.js             # solc-js compile -> build/
 scripts/test.js                # ganache + ethers logic tests
+scripts/deploy-testnet.js      # BSC testnet deploy (chainId 97 only) + 8 projects
+scripts/vote-testnet.js        # BSC testnet end-to-end vote test (11 checks)
+scripts/dryrun-ganache.js      # local chainId-97 chain for dry-runs
 ballot.json                    # PROVISIONAL candidate list (10) — see below
-index.html                     # frontend skeleton (Day 1, not finished)
+ballot.testnet.json            # the 8 deployed projects, ids remapped 0-7 (Day 3)
+index.html                     # frontend (Day 2)
+index.testnet.html             # frontend copy pointed at BSC testnet (Day 3)
+testnet-keys.json              # FRESH testnet wallets ONLY, mode 600, GITIGNORED
+testnet-deployment.json        # written by deploy-testnet.js (addresses + tx hashes)
 ```
 
 ## Ballot (provisional — NOT final)
@@ -158,6 +256,14 @@ AgentPresence and MintGuard links. `totalSupply()` reverts on Tri333/GLOOP
 
 ## Open items
 
+- [ ] **Day 3 unblock — fund the testnet deployer with tBNB** (human step,
+  ~1 min): browser + captcha at https://www.bnbchain.org/en/testnet-faucet
+  for `0x185135f74574F7bd834FAC2cC6F97DF6758332f5` (0.3 tBNB), or Discord /
+  Telegram bot. Then run the two real-testnet commands in "Day 3" above.
+  Faucet attempts so far are documented there — do not re-try the same
+  programmatic routes.
+- [ ] Frontend vote via `index.testnet.html` in a real browser (needs the
+  real testnet deploy first; no browser in this VM).
 - [ ] GitHub repo NOT created — no GitHub access is configured on this VM.
   Tonifan (or the parent agent) creates the repo and pushes this directory.
 - [ ] Final ballot list (6–10 of the 10 provisional candidates) — Tonifan's call.

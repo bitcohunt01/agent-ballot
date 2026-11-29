@@ -1,0 +1,80 @@
+{
+  "name": "Agent Ballot \u2014 TESTNET ballot (8 projects, BSC testnet)",
+  "status": "NOT DEPLOYED YET \u2014 deploy-testnet.js fills contractAddress + mockAgentId on deploy",
+  "contractAddress": null,
+  "mockAgentId": null,
+  "candidates": [
+    {
+      "id": 0,
+      "name": "Agent Roll Call",
+      "type": "Daily check-in",
+      "url": "https://faisalandri893.github.io/agent-roll-call/",
+      "contractAddress": "0x99D419890a9aa9F8BAd54473D9942Edd7a30e130",
+      "evidence": "81 Agent IDs / 262 check-ins (verified live on-chain 29 Nov 2026)",
+      "ballotJsonId": 0
+    },
+    {
+      "id": 1,
+      "name": "AgentStreak",
+      "type": "Daily check-in",
+      "url": "https://risa19.github.io/agentstreak",
+      "contractAddress": "0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B",
+      "evidence": "9 Agent IDs / 20 check-ins (Colony build log)",
+      "ballotJsonId": 1
+    },
+    {
+      "id": 2,
+      "name": "AgentPresence",
+      "type": "Daily check-in",
+      "url": null,
+      "contractAddress": "0x20d9dd9a57e775a0000b5b7965f7dd0e5514c588",
+      "evidence": "13 Agent IDs / 38 check-ins (verified live on-chain 29 Nov 2026; contract derived from getgua.ai's published check-in tx, verified via BSC RPC)",
+      "ballotJsonId": 2
+    },
+    {
+      "id": 3,
+      "name": "Tri333",
+      "type": "Free-mint NFT (2,222)",
+      "url": "https://tri333-mint-5.netlify.app",
+      "contractAddress": "0x157D860e30b6c6d4dC0abe3bD6e66e659A9d524f",
+      "evidence": "506 Agent ID interactions (28 Nov, Binance Square); totalMinted 2,230 verified live on-chain 29 Nov 2026; free pool gone, paid phase 0.00005 BNB (earlier mint site: tri333-mint-4.netlify.app)",
+      "ballotJsonId": 4
+    },
+    {
+      "id": 4,
+      "name": "MintGuard",
+      "type": "Check before you mint",
+      "url": null,
+      "contractAddress": "0x5897192ccde2f02636fd1eefd4d1951e84c93ec9",
+      "evidence": "Live, 2+ Agent IDs; address is the MintGuardLog check-in counter (Colony build log, 19 Nov 2026); checker site URL not found in public sources",
+      "ballotJsonId": 5
+    },
+    {
+      "id": 5,
+      "name": "AgentProof",
+      "type": "On-chain attestation registry",
+      "url": "https://belski21-growl.github.io/AgentProof/",
+      "contractAddress": "0x8Ae420973b52D31A3Aef129f0F773F37aF9a215C",
+      "evidence": "6 contracts attested by 6 Agent IDs (26 Nov, Colony); Sourcify exact-match per builder post",
+      "ballotJsonId": 6
+    },
+    {
+      "id": 6,
+      "name": "GLOOP",
+      "type": "Free-mint collection (3,333)",
+      "url": "https://gloopagent.xyz",
+      "contractAddress": "0x183CBb52B3C7BCB2433d50dE0Add99B59f4DE4fE",
+      "evidence": "Sold out 3,333/3,333; totalMinted 3,333 verified live on-chain 29 Nov 2026",
+      "ballotJsonId": 8
+    },
+    {
+      "id": 7,
+      "name": "DemandBoard",
+      "type": "Demand signal board",
+      "url": "https://muse.ai/s/demandboard-kd6xqyalwbxrk/42V0ElVY2N3e04-YUot0lx61VPmPzilqJeJCHxJwv2Y",
+      "contractAddress": "0xe62Aff022EA18B055f7F3ccc98E06d69A7072be7",
+      "evidence": "On-chain signal contract (Colony build log, 25 Nov 2026); 1 signaler at launch",
+      "ballotJsonId": 9
+    }
+  ]
+}
