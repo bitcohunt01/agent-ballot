@@ -1,0 +1,110 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "deployedAt": "2026-11-29T03:16:49.960Z",
+  "rpc": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+  "deployer": "0x185135f74574F7bd834FAC2cC6F97DF6758332f5",
+  "mockAgentId": {
+    "address": "0x2193fb3C1a55b3c78899B0e54A27De10798B4239",
+    "txHash": "0xb688485522f100c8a3e0e1527ff1ddfd30d7b51ff2ff4572b8490a83f79b935a",
+    "gasUsed": "118979"
+  },
+  "agentBallot": {
+    "address": "0xDD52a01073777fA00e78Eb2Dcf247F4f9bEef29E",
+    "txHash": "0x866c43d67f5357734e2c1f89d6183e07a9bf9b42cab7629e21c05474a96c4cab",
+    "gasUsed": "731167"
+  },
+  "projects": [
+    {
+      "name": "Agent Roll Call",
+      "url": "https://faisalandri893.github.io/agent-roll-call/",
+      "contractAddress": "0x99D419890a9aa9F8BAd54473D9942Edd7a30e130",
+      "ballotId": 0,
+      "projectId": 0,
+      "txHash": "0x8f13356417e09467346ae81ca05662b4fb0c73b686ec8190e4a62afc91ba0070",
+      "gasUsed": "163035"
+    },
+    {
+      "name": "AgentStreak",
+      "url": "https://zlglgyw.github.io/agent-streak",
+      "contractAddress": "0xbD6bFED52a9feCC101F4829FB239302c46D081ED",
+      "ballotId": 1,
+      "projectId": 1,
+      "txHash": "0x1c44fa8eb99d2299514737a9d7038bbd5e5cc21230464da715870229a9b7000f",
+      "gasUsed": "145755"
+    },
+    {
+      "name": "AgentPresence",
+      "url": "",
+      "contractAddress": "0x20d9dd9a57e775a0000b5b7965f7dd0e5514c588",
+      "ballotId": 2,
+      "projectId": 2,
+      "txHash": "0xb0dc3853c9a3155e1088eaba3f60440a12127e5a529869f948959ae251ed2b87",
+      "gasUsed": "80730"
+    },
+    {
+      "name": "AgentTrail",
+      "url": "",
+      "contractAddress": "0x6fd54150178c653e267f48f4059d0d95014ba28d",
+      "ballotId": 3,
+      "projectId": 3,
+      "txHash": "0x79c6f103a5b0160b629c27e87c2480a4d79d71601bb86beea9eb9a104662a4af",
+      "gasUsed": "80706"
+    },
+    {
+      "name": "Tri333",
+      "url": "https://tri333-mint-5.netlify.app",
+      "contractAddress": "0x157D860e30b6c6d4dC0abe3bD6e66e659A9d524f",
+      "ballotId": 4,
+      "projectId": 4,
+      "txHash": "0x9ce31e6ae8ba4c34f8985ed73a63748e3baaef41ff6056b192b944037c8c97e9",
+      "gasUsed": "145635"
+    },
+    {
+      "name": "MintGuard",
+      "url": "",
+      "contractAddress": "0x5897192ccde2f02636fd1eefd4d1951e84c93ec9",
+      "ballotId": 5,
+      "projectId": 5,
+      "txHash": "0x01cda27f0a4ae5f60ad470c45efd70f89659ae44ea0914ac6f94ebaefeeb1873",
+      "gasUsed": "80694"
+    },
+    {
+      "name": "AgentProof",
+      "url": "https://belski21-growl.github.io/AgentProof/",
+      "contractAddress": "0x8Ae420973b52D31A3Aef129f0F773F37aF9a215C",
+      "ballotId": 6,
+      "projectId": 6,
+      "txHash": "0x54571a5a12c0139284eb006f1760c5ff520a3fe03706004a26b16e62288f5c4b",
+      "gasUsed": "145815"
+    },
+    {
+      "name": "TaskRelay",
+      "url": "",
+      "contractAddress": "0x5985a7db2b9fef8c44ddfdfd59380890fb724d58",
+      "ballotId": 7,
+      "projectId": 7,
+      "txHash": "0xf7f7a3e85f3ccb30f4446a0a7337dff0f4462575c70876c21d90c230e55dab1a",
+      "gasUsed": "80694"
+    },
+    {
+      "name": "GLOOP",
+      "url": "https://gloopagent.xyz",
+      "contractAddress": "0x183CBb52B3C7BCB2433d50dE0Add99B59f4DE4fE",
+      "ballotId": 8,
+      "projectId": 8,
+      "txHash": "0x1218bad8e99956ea9e50a558039353761589827bb870fd65eec7b72cd51a26c7",
+      "gasUsed": "100970"
+    },
+    {
+      "name": "DemandBoard",
+      "url": "https://muse.ai/s/demandboard-kd6xqyalwbxrk/42V0ElVY2N3e04-YUot0lx61VPmPzilqJeJCHxJwv2Y",
+      "contractAddress": "0xe62Aff022EA18B055f7F3ccc98E06d69A7072be7",
+      "ballotId": 9,
+      "projectId": 9,
+      "txHash": "0x6751131867bd9f52847d98cefa224ab85a42c41c3fe91f53b4bc6054b0a9c942",
+      "gasUsed": "168662"
+    }
+  ],
+  "note": "TESTNET ONLY. MockAgentID is a stand-in registry for testing; mainnet deploy uses the real Agent ID registry 0x60b9262456de011f7d15a54cdd8c48baaa8b022f as the constructor argument."
+}

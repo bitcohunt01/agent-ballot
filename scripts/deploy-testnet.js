@@ -101,7 +101,7 @@ async function main() {
     added.push({ ...p, projectId: id, txHash: rc.hash, gasUsed: rc.gasUsed.toString() });
     console.log(`  [${id}] ${p.name} (ballot.json id ${p.ballotId}) — tx ${rc.hash}, gas ${rc.gasUsed}`);
   }
-  console.log(`projectCount() = ${await agentBallot.projectCount()} (expect 8)`);
+  console.log(`projectCount() = ${await agentBallot.projectCount()} (expect ${projects.length})`);
 
   const deployment = {
     network: "BSC testnet",

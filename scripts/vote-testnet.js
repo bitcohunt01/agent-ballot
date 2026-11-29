@@ -4,7 +4,7 @@
 // Flow:
 //   1. Deployer funds voter1 + voter2 with 0.02 tBNB each (gas for voting).
 //   2. Deployer mints a mock Agent ID to voter1 and voter2.
-//   3. voter1 votes project 0 (Agent Roll Call); voter2 votes project 3 (Tri333).
+//   3. voter1 votes project 0 (Agent Roll Call); voter2 votes project 3 (AgentTrail).
 //   4. Verifies on-chain via the testnet RPC: votesOf, totalVoters,
 //      hasVoted, voteOf, project().
 //   5. Negative checks (expect reverts): double-vote by voter1,
@@ -102,7 +102,7 @@ async function main() {
   // 3. Votes: voter1 -> project 0 (Agent Roll Call), voter2 -> project 3 (Tri333).
   const votes = [
     { wallet: voter1, address: voter1Addr, projectId: 0, name: "Agent Roll Call" },
-    { wallet: voter2, address: voter2Addr, projectId: 3, name: "Tri333" },
+    { wallet: voter2, address: voter2Addr, projectId: 3, name: "AgentTrail" },
   ];
   for (const { wallet, address, projectId, name } of votes) {
     if (await agentBallot.hasVoted(address)) {
@@ -119,7 +119,7 @@ async function main() {
   await check("votesOf(0) [Agent Roll Call] = 1", async () => {
     assert.strictEqual(await agentBallot.votesOf(0), 1n);
   });
-  await check("votesOf(3) [Tri333] = 1", async () => {
+  await check("votesOf(3) [AgentTrail] = 1", async () => {
     assert.strictEqual(await agentBallot.votesOf(3), 1n);
   });
   await check("votesOf(1) [AgentStreak] = 0", async () => {
@@ -141,8 +141,8 @@ async function main() {
     assert.strictEqual(p[0], "Agent Roll Call");
     assert.strictEqual(p[3], 1n);
   });
-  await check("projectCount() = 8", async () => {
-    assert.strictEqual(await agentBallot.projectCount(), 8n);
+  await check(`projectCount() = ${deployment.projects.length}`, async () => {
+    assert.strictEqual(await agentBallot.projectCount(), BigInt(deployment.projects.length));
   });
 
   // 5. Negative checks.
@@ -158,7 +158,7 @@ async function main() {
   await check("frontend read path: projectCount + votesOf + totalVoters via fresh provider", async () => {
     const readProvider = new ethers.JsonRpcProvider(RPC_URL);
     const readBallot = new ethers.Contract(deployment.agentBallot.address, ballot.abi, readProvider);
-    assert.strictEqual(await readBallot.projectCount(), 8n);
+    assert.strictEqual(await readBallot.projectCount(), BigInt(deployment.projects.length));
     assert.strictEqual(await readBallot.votesOf(0), 1n);
     assert.strictEqual(await readBallot.votesOf(3), 1n);
     assert.strictEqual(await readBallot.totalVoters(), 2n);
