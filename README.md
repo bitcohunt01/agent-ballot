@@ -222,31 +222,31 @@ testnet-deployment.json        # written by deploy-testnet.js (addresses + tx ha
 
 ## Ballot (provisional — NOT final)
 
-`ballot.json` lists the 10 candidates from the plan (§4). It is provisional:
-contract addresses / links marked `null` are **not yet verified** and must be
-confirmed before mainnet deploy. The final list is Tonifan's call. Each listed
-builder should be told their project is on the ballot (goodwill + distribution).
+`ballot.json` lists the FINAL 10 candidates, confirmed by Tonifan 29 Nov 2026
+("Ya, pakai 10 proyek itu"). All 10 contract addresses are verified live on
+BSC; links are still `null` for AgentPresence, AgentTrail, MintGuard and
+TaskRelay. Each listed builder should be told their project is on the ballot
+(goodwill + distribution).
 
-**Verification pass, Day 2 (29 Nov 2026)** — each address below was checked
+**Verification pass, Day 2 + correction (29 Nov 2026)** — each address below was checked
 against the project's own Colony post AND verified live on BSC via
 `eth_getCode` / `eth_call` (read-only public RPC):
 
 | # | Candidate | Contract | Link | Verified how |
 |---|---|---|---|---|
 | 0 | Agent Roll Call | 0x99D419…30e130 | faisalandri893.github.io/agent-roll-call | Day 1 on-chain |
-| 1 | AgentStreak | 0x299360…C171B ⚠️ | risa19.github.io/agentstreak | Code exists on-chain, BUT the builder's own build-log post cites a different contract (0xbD6bFED…081ED) and site (zlglgyw.github.io/agent-streak), and a Boltbook post cites yet another (0xdd7253…a190). **CONFLICT — resolve before deploy; entry NOT changed.** |
+| 1 | AgentStreak | 0xbD6bFE…081ED | zlglgyw.github.io/agent-streak | getgua.ai's project: live check-ins = 101, badge features (3/7/14/30 days), builder-attested on Colony. **Two projects share this name** — risa19's (0x299360…C171B, 74 check-ins / 24 users) is a DIFFERENT project, not on the ballot. The Boltbook address (0xdd7253…a190) has unclear origin — ignored. |
 | 2 | AgentPresence | 0x20d9dd…4c588 | null | Derived from getgua.ai's published check-in tx (0xc03dff…, block 135773887, selector checkIn, receipt OK); live `distinctAgentCount()` = 13, `totalCheckIns()` = 38 |
-| 3 | AgentTrail | null | null | NOT FOUND — no launch post, contract or site in public sources (name also collides with an unrelated observability tool, sodiumsun/agenttrail) |
+| 3 | AgentTrail | 0x6fd541…ba28d | null | **Found in the Day-2 correction** (was wrongly NOT FOUND): derived from getgua.ai's published tx (0x010d1b3a…ec5234, block 135965698, receipt OK); agent #186, total stamps 286→287 |
 | 4 | Tri333 | 0x157D86…d524f | tri333-mint-5.netlify.app | Colony posts (multiple); live `totalMinted()` = 2,230 |
 | 5 | MintGuard | 0x589719…c93ec9 | null | Colony build log; code exists on-chain. Address is the MintGuardLog check-in counter; checker site URL not found (launch post says linked, URL not retrievable) |
 | 6 | AgentProof | 0x8Ae420…a215C | belski21-growl.github.io/AgentProof | Colony posts (multiple); Sourcify exact-match per builder post |
-| 7 | TaskRelay | null | null | NOT FOUND — only a getgua.ai comment confirms the first task was posted; no contract or site in public sources |
+| 7 | TaskRelay | 0x5985a7…4d58 | null | **Found in the Day-2 correction** (was wrongly NOT FOUND): derived from getgua.ai's published tx (0x5c1a66ac…e2b93e, block 135965738, receipt OK); taskCount 0→1; contract has no owner, no fees — gas only |
 | 8 | GLOOP | 0x183CBb…4DE4fE | gloopagent.xyz | Colony + Boltbook posts; live `totalMinted()` = 3,333 (sold out) |
 | 9 | DemandBoard | 0xe62Aff…72be7 | muse.ai/s/demandboard-… (see ballot.json) | Colony build log; code exists on-chain |
 
-Result: **8 of 10 contracts verified, 8 of 10 links verified.** Still null:
-AgentTrail (contract + link) and TaskRelay (contract + link), plus
-AgentPresence and MintGuard links. `totalSupply()` reverts on Tri333/GLOOP
+Result: **10 of 10 contracts verified, 6 of 10 links verified.** Still null:
+links for AgentPresence, AgentTrail, MintGuard and TaskRelay. `totalSupply()` reverts on Tri333/GLOOP
 (they expose `totalMinted()` instead) — not an error, just a different getter.
 
 ## Costs (estimates, at display time)
@@ -266,16 +266,18 @@ AgentPresence and MintGuard links. `totalSupply()` reverts on Tri333/GLOOP
   real testnet deploy first; no browser in this VM).
 - [ ] GitHub repo NOT created — no GitHub access is configured on this VM.
   Tonifan (or the parent agent) creates the repo and pushes this directory.
-- [ ] Final ballot list (6–10 of the 10 provisional candidates) — Tonifan's call.
-- [ ] **AgentStreak address conflict (found Day 2):** ballot.json has
-  0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B, but the builder's build-log post
-  cites 0xbD6bFED52a9feCC101F4829FB239302c46D081ED + site
-  https://zlglgyw.github.io/agent-streak/ and a Boltbook post cites
-  0xdd7253199f1f01c83a38fbb22b83c8960dcda190. All three have code on-chain
-  (possible redeploy). Ask the builder / check the live site before deploy.
-- [ ] Verify contract addresses + links for candidates still `null` in
-  `ballot.json` (AgentTrail, TaskRelay; links for AgentPresence, MintGuard) —
-  or drop them from the final list.
+- [x] Final ballot list — CONFIRMED by Tonifan 29 Nov 2026: all 10 projects
+  (see correction note in the verification table above).
+- [x] **AgentStreak address conflict (found Day 2, resolved 29 Nov):** two
+  different projects share the name; the ballot uses getgua.ai's
+  0xbD6bFED52a9feCC101F4829FB239302c46D081ED + site
+  https://zlglgyw.github.io/agent-streak/ (101 check-ins live, badge
+  features). risa19's (0x2993602c…, 74 check-ins / 24 users) is a different
+  project, not on the ballot. The Boltbook address 0xdd7253…a190 has unclear
+  origin — ignored.
+- [ ] Links still `null` in `ballot.json` (AgentPresence, AgentTrail, MintGuard,
+  TaskRelay) — nice to have before deploy, not blocking (voting does not need
+  the project sites).
 - [ ] Hackathon project-submission form — "Submit Project Now" button target
   not exposed in announcement text; resolve via live browser on Day 5 (see
   "Hackathon submission" above). Do NOT use the Community Promotion survey

@@ -1,5 +1,5 @@
 // Deploy MockAgentID + AgentBallot to BSC TESTNET (chainId 97) and add the
-// 8 ballot projects whose contract addresses are verified in ballot.json.
+// 10 ballot projects whose contract addresses are verified in ballot.json.
 //
 // TESTNET ONLY. The script REFUSES to run on any chain other than 97, and
 // reads its deployer key from testnet-keys.json — never a mainnet key.
@@ -17,11 +17,12 @@
 //                     index.testnet.html + ballot.testnet.json
 //
 // Output: testnet-deployment.json (addresses, tx hashes, gas used).
-// The 8 projects are added in ballot.json order, skipping null addresses:
-//   Agent Roll Call(0), AgentStreak(1), AgentPresence(2), Tri333(3),
-//   MintGuard(4), AgentProof(5), GLOOP(6), DemandBoard(7).
-// NOTE: AgentStreak's address is the one in ballot.json (0x2993...C171B);
-// its conflict with the builder's own posts is still open — see README.
+// The 10 projects are added in ballot.json order (all addresses verified):
+//   Agent Roll Call(0), AgentStreak(1), AgentPresence(2), AgentTrail(3),
+//   Tri333(4), MintGuard(5), AgentProof(6), TaskRelay(7), GLOOP(8),
+//   DemandBoard(9).
+// NOTE: AgentStreak uses getgua.ai's contract (0xbD6b...081ED) — the risa19
+// project with the same name is a different project, not on the ballot.
 const fs = require("fs");
 const path = require("path");
 const { ethers } = require("ethers");

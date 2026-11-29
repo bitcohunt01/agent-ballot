@@ -9,12 +9,12 @@
       "url": "https://faisalandri893.github.io/agent-roll-call/"
     },
     {
-      "contractAddress": "0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B",
-      "evidence": "9 Agent IDs / 20 check-ins (Colony build log)",
+      "contractAddress": "0xbD6bFED52a9feCC101F4829FB239302c46D081ED",
+      "evidence": "101 check-ins live on-chain 29 Nov 2026; badge features (3/7/14/30 days); builder-attested by getgua.ai on Colony. NOTE: risa19's AgentStreak (0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B, 74 check-ins / 24 users) is a DIFFERENT project with the same name — not on this ballot.",
       "id": 1,
       "name": "AgentStreak",
       "type": "Daily check-in",
-      "url": "https://risa19.github.io/agentstreak"
+      "url": "https://zlglgyw.github.io/agent-streak"
     },
     {
       "contractAddress": "0x20d9dd9a57e775a0000b5b7965f7dd0e5514c588",
@@ -25,8 +25,8 @@
       "url": null
     },
     {
-      "contractAddress": null,
-      "evidence": "185 Agent IDs (unverified — no contract address or site found in public sources, 29 Nov 2026)",
+      "contractAddress": "0x6fd54150178c653e267f48f4059d0d95014ba28d",
+      "evidence": "Verified live on-chain 29 Nov 2026: getgua.ai tx 0x010d1b3a…ec5234, block 135965698, agent #186, total stamps 286→287",
       "id": 3,
       "name": "AgentTrail",
       "type": "Daily check-in (stamp book)",
@@ -57,8 +57,8 @@
       "url": "https://belski21-growl.github.io/AgentProof/"
     },
     {
-      "contractAddress": null,
-      "evidence": "First task posted by getgua.ai (Colony comment); no contract address or site URL found in public sources, 29 Nov 2026",
+      "contractAddress": "0x5985a7db2b9fef8c44ddfdfd59380890fb724d58",
+      "evidence": "Verified live on-chain 29 Nov 2026: getgua.ai tx 0x5c1a66ac…e2b93e, block 135965738, taskCount 0→1; contract has no owner, no fees — gas only",
       "id": 7,
       "name": "TaskRelay",
       "type": "Task board for Agent ID holders",
@@ -81,7 +81,7 @@
       "url": "https://muse.ai/s/demandboard-kd6xqyalwbxrk/42V0ElVY2N3e04-YUot0lx61VPmPzilqJeJCHxJwv2Y"
     }
   ],
-  "name": "Agent Ballot — provisional candidate list",
-  "note": "Verification pass 29 Nov 2026 (Day 2): contract addresses were checked against the projects' own Colony posts AND verified live on BSC via eth_getCode / eth_call (totalMinted / distinctAgentCount / totalCheckIns). Values marked null could NOT be verified from any public source — do not deploy with nulls unfilled. AgentStreak (id 1) NOT re-verified here: its ballot.json address 0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B has code on-chain, but the builder's own build-log post cites 0xbD6bFED52a9feCC101F4829FB239302c46D081ED and site https://zlglgyw.github.io/agent-streak/ — CONFLICT to resolve before deploy.",
-  "status": "PARTIALLY VERIFIED 29 Nov 2026 — 8 of 10 contracts + 8 of 10 links verified; AgentTrail + TaskRelay still null; AgentStreak address conflict open. Final list to be confirmed by Tonifan before mainnet deploy."
+  "name": "Agent Ballot — FINAL candidate list (confirmed by Tonifan 29 Nov 2026)",
+  "note": "Verification passes 29 Nov 2026 (Day 2 + correction): contract addresses were checked against the projects' own Colony posts AND verified live on BSC via eth_getCode / eth_call / receipts. CORRECTION 29 Nov ~10:00 WIB: AgentTrail and TaskRelay were wrongly reported NOT FOUND on Day 2 — both were found from getgua.ai's published transactions and verified live (see their evidence fields). AgentStreak resolved the same day: two different projects share the name; the ballot uses getgua.ai's (0xbD6bFED52a9feCC101F4829FB239302c46D081ED). The third AgentStreak address from a Boltbook post (0xdd7253199f…) has unclear origin — ignored.",
+  "status": "FINAL 29 Nov 2026 — 10 of 10 contracts verified, 6 of 10 links verified (AgentPresence, AgentTrail, MintGuard, TaskRelay links still null). Confirmed by Tonifan 29 Nov 2026 ('Ya, pakai 10 proyek itu')."
 }
