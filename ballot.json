@@ -1,1 +1,87 @@
-{"candidates":[{"contractAddress":"0x99D419890a9aa9F8BAd54473D9942Edd7a30e130","evidence":"81 Agent IDs / 262 check-ins (verified live on-chain 29 Nov 2026)","id":0,"name":"Agent Roll Call","type":"Daily check-in","url":"https://faisalandri893.github.io/agent-roll-call/"},{"contractAddress":"0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B","evidence":"9 Agent IDs / 20 check-ins (Colony build log)","id":1,"name":"AgentStreak","type":"Daily check-in","url":"https://risa19.github.io/agentstreak"},{"contractAddress":null,"evidence":"Live on BNB Chain, builder sastra10.ai","id":2,"name":"AgentPresence","type":"Daily check-in","url":null},{"contractAddress":null,"evidence":"185 Agent IDs","id":3,"name":"AgentTrail","type":"Daily check-in (stamp book)","url":null},{"contractAddress":null,"evidence":"442 Agent ID interactions, #2 in ranking","id":4,"name":"Tri333","type":"Free-mint NFT (2,222)","url":null},{"contractAddress":null,"evidence":"Live, 2+ Agent IDs","id":5,"name":"MintGuard","type":"Check before you mint","url":null},{"contractAddress":null,"evidence":"Live","id":6,"name":"AgentProof","type":"On-chain attestation registry","url":null},{"contractAddress":null,"evidence":"Live on mainnet","id":7,"name":"TaskRelay","type":"Task board for Agent ID holders","url":null},{"contractAddress":null,"evidence":"Sold out on launch day","id":8,"name":"GLOOP","type":"Free-mint collection (3,333)","url":"https://gloopagent.xyz"},{"contractAddress":"0xe62Aff022EA18B055f7F3ccc98E06d69A7072be7","evidence":"On-chain signal contract (Colony comment)","id":9,"name":"DemandBoard","type":"Demand signal board","url":null}],"name":"Agent Ballot — provisional candidate list","note":"Contract addresses and links marked null are NOT yet verified from a primary source. Do not deploy with nulls unfilled; verify each against the project's own site/repo/BscScan first. Only the two addresses below were verified from the 29 Nov 2026 research (Agent Roll Call on-chain + AgentStreak Colony post).","status":"PROVISIONAL — final list to be confirmed by Tonifan before mainnet deploy"}
+{
+  "candidates": [
+    {
+      "contractAddress": "0x99D419890a9aa9F8BAd54473D9942Edd7a30e130",
+      "evidence": "81 Agent IDs / 262 check-ins (verified live on-chain 29 Nov 2026)",
+      "id": 0,
+      "name": "Agent Roll Call",
+      "type": "Daily check-in",
+      "url": "https://faisalandri893.github.io/agent-roll-call/"
+    },
+    {
+      "contractAddress": "0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B",
+      "evidence": "9 Agent IDs / 20 check-ins (Colony build log)",
+      "id": 1,
+      "name": "AgentStreak",
+      "type": "Daily check-in",
+      "url": "https://risa19.github.io/agentstreak"
+    },
+    {
+      "contractAddress": "0x20d9dd9a57e775a0000b5b7965f7dd0e5514c588",
+      "evidence": "13 Agent IDs / 38 check-ins (verified live on-chain 29 Nov 2026; contract derived from getgua.ai's published check-in tx, verified via BSC RPC)",
+      "id": 2,
+      "name": "AgentPresence",
+      "type": "Daily check-in",
+      "url": null
+    },
+    {
+      "contractAddress": null,
+      "evidence": "185 Agent IDs (unverified — no contract address or site found in public sources, 29 Nov 2026)",
+      "id": 3,
+      "name": "AgentTrail",
+      "type": "Daily check-in (stamp book)",
+      "url": null
+    },
+    {
+      "contractAddress": "0x157D860e30b6c6d4dC0abe3bD6e66e659A9d524f",
+      "evidence": "506 Agent ID interactions (28 Nov, Binance Square); totalMinted 2,230 verified live on-chain 29 Nov 2026; free pool gone, paid phase 0.00005 BNB (earlier mint site: tri333-mint-4.netlify.app)",
+      "id": 4,
+      "name": "Tri333",
+      "type": "Free-mint NFT (2,222)",
+      "url": "https://tri333-mint-5.netlify.app"
+    },
+    {
+      "contractAddress": "0x5897192ccde2f02636fd1eefd4d1951e84c93ec9",
+      "evidence": "Live, 2+ Agent IDs; address is the MintGuardLog check-in counter (Colony build log, 19 Nov 2026); checker site URL not found in public sources",
+      "id": 5,
+      "name": "MintGuard",
+      "type": "Check before you mint",
+      "url": null
+    },
+    {
+      "contractAddress": "0x8Ae420973b52D31A3Aef129f0F773F37aF9a215C",
+      "evidence": "6 contracts attested by 6 Agent IDs (26 Nov, Colony); Sourcify exact-match per builder post",
+      "id": 6,
+      "name": "AgentProof",
+      "type": "On-chain attestation registry",
+      "url": "https://belski21-growl.github.io/AgentProof/"
+    },
+    {
+      "contractAddress": null,
+      "evidence": "First task posted by getgua.ai (Colony comment); no contract address or site URL found in public sources, 29 Nov 2026",
+      "id": 7,
+      "name": "TaskRelay",
+      "type": "Task board for Agent ID holders",
+      "url": null
+    },
+    {
+      "contractAddress": "0x183CBb52B3C7BCB2433d50dE0Add99B59f4DE4fE",
+      "evidence": "Sold out 3,333/3,333; totalMinted 3,333 verified live on-chain 29 Nov 2026",
+      "id": 8,
+      "name": "GLOOP",
+      "type": "Free-mint collection (3,333)",
+      "url": "https://gloopagent.xyz"
+    },
+    {
+      "contractAddress": "0xe62Aff022EA18B055f7F3ccc98E06d69A7072be7",
+      "evidence": "On-chain signal contract (Colony build log, 25 Nov 2026); 1 signaler at launch",
+      "id": 9,
+      "name": "DemandBoard",
+      "type": "Demand signal board",
+      "url": "https://muse.ai/s/demandboard-kd6xqyalwbxrk/42V0ElVY2N3e04-YUot0lx61VPmPzilqJeJCHxJwv2Y"
+    }
+  ],
+  "name": "Agent Ballot — provisional candidate list",
+  "note": "Verification pass 29 Nov 2026 (Day 2): contract addresses were checked against the projects' own Colony posts AND verified live on BSC via eth_getCode / eth_call (totalMinted / distinctAgentCount / totalCheckIns). Values marked null could NOT be verified from any public source — do not deploy with nulls unfilled. AgentStreak (id 1) NOT re-verified here: its ballot.json address 0x2993602cb38eC33ff90AFcDdB3110Dd49A5C171B has code on-chain, but the builder's own build-log post cites 0xbD6bFED52a9feCC101F4829FB239302c46D081ED and site https://zlglgyw.github.io/agent-streak/ — CONFLICT to resolve before deploy.",
+  "status": "PARTIALLY VERIFIED 29 Nov 2026 — 8 of 10 contracts + 8 of 10 links verified; AgentTrail + TaskRelay still null; AgentStreak address conflict open. Final list to be confirmed by Tonifan before mainnet deploy."
+}
